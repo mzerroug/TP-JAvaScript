@@ -1,0 +1,194 @@
+:root {
+    --bg: #0f172a;
+    --card-bg: #020617;
+    --accent: #3b82f6;
+    --accent-strong: #2563eb;
+    --accent-soft: rgba(59, 130, 246, 0.12);
+    --danger: #f97373;
+    --text-main: #e5e7eb;
+    --text-muted: #9ca3af;
+    --radius: 14px;
+    --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.85);
+    --transition: 0.18s ease-out;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* ===== PAGE GÉNÉRALE ===== */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #1e293b 0, var(--bg) 50%, #020617 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--text-main);
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 10px;
+    letter-spacing: 0.05em;
+    font-size: 1.5rem;
+}
+
+hr {
+    display: none;
+}
+
+/* ===== BLOC PRINCIPAL (CARTE) ===== */
+/* Pour les exos qui ont un <div id="main"> ou <div id="jeu">, etc. */
+
+#main,
+#jeu {
+    background: linear-gradient(145deg, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 1));
+    padding: 22px 26px;
+    border-radius: var(--radius);
+    width: min(420px, 92vw);
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(55, 65, 81, 0.9);
+    margin-top: 8px;
+}
+
+/* Si ta page n’a pas de #main/#jeu, ce style s’appliquera au body directement. */
+body > p,
+body > div {
+    margin: 6px 0;
+}
+
+/* ===== CHAMPS DE SAISIE ===== */
+
+input[type="text"],
+input[type="password"],
+select {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.8);
+    background-color: #020617;
+    color: var(--text-main);
+    font-size: 0.95rem;
+    min-width: 100px;
+    text-align: center;
+    transition: border-color var(--transition),
+                box-shadow var(--transition),
+                transform var(--transition);
+    margin-left: 4px;
+    margin-right: 4px;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.7);
+    transform: translateY(-1px);
+}
+
+/* ===== BOUTONS ===== */
+
+input[type="button"],
+button {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: none;
+    background: var(--accent);
+    color: #020617;
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin: 4px 4px;
+    box-shadow: 0 10px 24px rgba(59, 130, 246, 0.45);
+    transition: transform var(--transition),
+                box-shadow var(--transition),
+                background-color var(--transition);
+}
+
+input[type="button"]:hover,
+button:hover {
+    background: var(--accent-strong);
+    transform: translateY(-1px);
+}
+
+/* ===== ZONES DE RÉSULTATS GÉNÉRIQUES ===== */
+
+#resultat,
+#message,
+#affichage,
+#citation {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(59, 130, 246, 0.5);
+    color: var(--text-main);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* ===== STYLES SPÉCIFIQUES PAR EXERCICE ===== */
+
+/* Exo 6 : Convertisseur */
+#valeur {
+    min-width: 120px;
+}
+
+/* Exo 7 : Calculatrice */
+#op {
+    min-width: 60px;
+}
+
+/* Exo 9 : Citation */
+#citation {
+    font-style: italic;
+}
+
+/* Exo 10 : Mot de passe */
+#pwd {
+    min-width: 160px;
+}
+
+/* Exo 11 : Barre de progression */
+#conteneur {
+    width: min(320px, 80vw);
+    border: 1px solid rgba(148, 163, 184, 0.8);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 10px auto;
+    background-color: #020617;
+}
+
+#barre {
+    width: 0%;
+    height: 18px;
+    border-radius: 999px;
+    background: linear-gradient(to right, #22c55e, #16a34a);
+    transition: width 0.1s linear;
+}
+
+/* Exo 12 : Compteur de clics */
+#compteur {
+    font-weight: 700;
+}
+
+/* Exo 13 : Deviner un nombre simplifié */
+#prop {
+    min-width: 120px;
+}
+
+/* Exo 14 : Vérificateur d’âge */
+#age {
+    min-width: 80px;
+}
+
+/* Exo 15 : Compte à rebours */
+#sec {
+    min-width: 80px;
+}

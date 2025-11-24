@@ -1,0 +1,161 @@
+:root {
+    --bg-gradient: linear-gradient(135deg, #0f172a, #1d3557);
+    --card-bg: #0b1120;
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.15);
+    --danger: #f97373;
+    --text-main: #e5e7eb;
+    --text-muted: #9ca3af;
+    --radius: 14px;
+    --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.7);
+    --transition-fast: 0.18s ease-out;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* ===== PAGE ===== */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-gradient);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* ===== TITRE ===== */
+h1 {
+    color: #f9fafb;
+    margin-bottom: 10px;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.04em;
+}
+
+hr {
+    display: none; /* on masque l'ancien hr pour un look plus propre */
+}
+
+/* ===== CARTE PRINCIPALE ===== */
+body > div {
+    background: radial-gradient(circle at top left, rgba(248, 250, 252, 0.06), transparent),
+                radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.12), transparent),
+                var(--card-bg);
+    padding: 24px 26px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+    width: min(420px, 90vw);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+/* Paragraphe de texte */
+body > div p {
+    margin: 8px 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Groupe de champ */
+body > div p:nth-child(2),
+body > div p:nth-child(4) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Champs de saisie */
+input[type="text"] {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(148, 163, 184, 0.6);
+    background-color: #020617;
+    color: var(--text-main);
+    font-size: 0.95rem;
+    width: 130px;
+    text-align: right;
+    transition: border-color var(--transition-fast),
+                box-shadow var(--transition-fast),
+                transform var(--transition-fast);
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.6);
+    transform: translateY(-1px);
+}
+
+/* ===== BOUTONS ===== */
+input[type="button"] {
+    padding: 8px 14px;
+    margin-right: 8px;
+    border-radius: 999px;
+    border: none;
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: transform var(--transition-fast),
+                box-shadow var(--transition-fast),
+                background-color var(--transition-fast),
+                color var(--transition-fast);
+}
+
+/* bouton Calculer */
+input[type="button"][value="calculer"] {
+    background: var(--accent);
+    color: #0b1120;
+    box-shadow: 0 10px 25px rgba(56, 189, 248, 0.45);
+}
+
+input[type="button"][value="calculer"]:hover {
+    transform: translateY(-1px);
+    background: #0ea5e9;
+}
+
+/* bouton Réinitialiser */
+input[type="button"][value="réinitialiser"] {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid rgba(148, 163, 184, 0.7);
+}
+
+input[type="button"][value="réinitialiser"]:hover {
+    background: rgba(15, 23, 42, 0.85);
+    transform: translateY(-1px);
+}
+
+/* ===== RÉSULTAT ===== */
+#resultat {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+    border: 1px solid rgba(56, 189, 248, 0.5);
+}
+
+#resultat span#pttc {
+    font-size: 1.05rem;
+}
+
+/* Petit effet d’apparition possible si tu veux (optionnel) */
+#resultat[style*="visible"] {
+    animation: fadeInUp 0.25s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
